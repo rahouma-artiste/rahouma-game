@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahouma Games - ألعاب احترافية مجانية</title>
+    <meta name="description" content="موقع ألعاب احترافي يحتوي على Snake Evolution و Checkers Master وألعاب أخرى مطورة بواسطة Rahouma">
+    <meta name="keywords" content="ألعاب, العاب مجانية, snake game, checkers, rahouma games, لعبة الثعبان, لعبة الضامة">
+    <meta name="author" content="Rahouma">
+    <meta property="og:title" content="Rahouma Games - ألعاب احترافية مجانية">
+    <meta property="og:description" content="استمتع بألعاب Snake Evolution و Checkers Master مجاناً!">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00f2fe, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 242, 254, 0.5); }
+            to { text-shadow: 0 0 40px rgba(255, 0, 255, 0.8); }
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .developer-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #00f2fe, #ff00ff);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 60px;
+            box-shadow: 0 8px 30px rgba(255, 0, 255, 0.3);
+        }
+
+        /* Games Grid */
+        .games-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 242, 254, 0.5);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-image::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .game-info {
+            padding: 30px;
+        }
+
+        .game-info h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .game-info p {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .play-button {
+            background: linear-gradient(45deg, #00f2fe, #ff00ff);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .play-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 95vw;
+            position: relative;
+            border: 2px solid rgba(0, 242, 254, 0.3);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            line-height: 1;
+        }
+
+        .close-button:hover {
+            background: rgba(255, 0, 0, 1);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            nav ul { flex-direction: column; gap: 10px; }
+            .header-content { flex-direction: column; gap: 20px; }
+            .games-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">🎮 RAHOUMA GAMES</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#games">الألعاب</a></li>
+                    <li><a href="#about">عن المطور</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>مرحباً بك في عالم الألعاب</h1>
+        <p>ألعاب احترافية مجانية للكمبيوتر والأندرويد</p>
+        <div class="developer-badge">
+            ✨ تم التطوير بواسطة RAHOUMA ✨
+        </div>
+    </section>
+
+    <section class="games-container" id="games">
+        <div class="game-card" onclick="openGame('snake')">
+            <div class="game-image">🐍</div>
+            <div class="game-info">
+                <h3>Snake Evolution</h3>
+                <p>لعبة الثعبان الكلاسيكية بتصميم عصري وتأثيرات مذهلة. اجمع النقاط وحطم الأرقام القياسية!</p>
+                <button class="play-button">▶️ العب الآن</button>
+            </div>
+        </div>
+
+        <div class="game-card" onclick="openGame('checkers')">
+            <div class="game-image">♟️</div>
+            <div class="game-info">
+                <h3>Checkers Master</h3>
+                <p>لعبة الضامة الاحترافية بقطع ثلاثية الأبعاد واقعية! العب ضد الكمبيوتر أو صديقك.</p>
+                <button class="play-button">▶️ العب الآن</button>
+            </div>
+        </div>
+
+        <div class="game-card" style="opacity: 0.6; cursor: not-allowed;">
+            <div class="game-image">🎯</div>
+            <div class="game-info">
+                <h3>قريباً...</h3>
+                <p>المزيد من الألعاب المثيرة في الطريق! ترقبوا التحديثات القادمة.</p>
+                <button class="play-button" style="opacity: 0.5;" disabled>🔒 قريباً</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero" id="about" style="padding-top: 40px;">
+        <h2 style="font-size: 2.5em; margin-bottom: 20px;">عن المطور</h2>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.2em;">
+            مرحباً! أنا <strong>Rahouma</strong>، مطور ألعاب شغوف بإنشاء تجارب ترفيهية ممتعة وسهلة الوصول. 
+            هدفي هو جلب الابتكار والمتعة لكل لاعب من خلال ألعاب بسيطة لكن احترافية.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2024 Rahouma Games. جميع الحقوق محفوظة.</p>
+        <p>صُنع بـ ❤️ بواسطة Rahouma</p>
+    </footer>
+
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeGame()">×</button>
+            <div id="gameContainer"></div>
+        </div>
+    </div>
+
+    <script>
+// ============================================================================
+// 🎮 RAHOUMA GAMES - COMPLETE GAMES SYSTEM
+// Developer: Rahouma | All games included in one file
+// ============================================================================
+
+const gameTemplates = {
+    snake: () => getSnakeGameHTML(),
+    checkers: () => getCheckersGameHTML()
+};
+
+let currentGameCleanup = null;
+
+function openGame(gameName) {
+    const modal = document.getElementById('gameModal');
+    const container = document.getElementById('gameContainer');
+    
+    if (gameTemplates[gameName]) {
+        container.innerHTML = gameTemplates[gameName]();
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        if (gameName === 'snake') {
+            currentGameCleanup = initSnakeGame();
+        } else if (gameName === 'checkers') {
+            currentGameCleanup = initCheckersGame();
+        }
+    }
+}
+
+function closeGame() {
+    if (currentGameCleanup) {
+        currentGameCleanup();
+        currentGameCleanup = null;
+    }
+    
+    const modal = document.getElementById('gameModal');
+    const container = document.getElementById('gameContainer');
+    container.innerHTML = '';
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+document.getElementById('gameModal').addEventListener('click', function(e) {
+    if (e.target === this) closeGame();
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+// ============================================================================
+// 🐍 SNAKE GAME
+// ============================================================================
+
+function getSnakeGameHTML() {
+    return `
+<style>
+.sg-c{max-width:600px;margin:0 auto;position:relative}
+.sg-splash,.sg-menu,.sg-over{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;border-radius:10px;z-index:10;transition:opacity .5s}
+.sg-splash.hide,.sg-menu.hide,.sg-over.hide{display:none}
+.sg-splash.fade{opacity:0}
+.sg-cont{text-align:center;padding:40px;color:#fff}
+.sg-title{font-size:3em;font-weight:bold;background:linear-gradient(45deg,#00f2fe,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulse 2s infinite}
+.sg-board{background:rgba(0,0,0,.5);backdrop-filter:blur(10px);padding:20px;border-radius:10px}
+.sg-panel{display:flex;justify-content:space-between;color:#fff;font-size:1.2em;margin-bottom:15px;font-weight:bold}
+.sg-canvas{border:2px solid rgba(147,51,234,.5);border-radius:10px;display:block;margin:0 auto;background:#0a0a0a}
+.sg-btn{background:linear-gradient(45deg,#00f2fe,#ff00ff);color:#fff;border:none;padding:15px 40px;font-size:1.2em;border-radius:50px;cursor:pointer;font-weight:bold;margin-top:20px;transition:transform .3s}
+.sg-btn:hover{transform:scale(1.1)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+</style>
+<div class="sg-c">
+<div class="sg-splash" id="sgSplash">
+<div class="sg-cont"><div style="color:#aaa;margin-bottom:20px">تم تطوير اللعبة من قبل</div><div class="sg-title">RAHOUMA</div></div>
+</div>
+<div class="sg-menu hide" id="sgMenu">
+<div class="sg-cont"><div class="sg-title">Snake Evolution</div><div style="color:#ffd700;font-size:1.5em;margin:20px 0">🏆 أعلى نتيجة: <span id="sgHS">0</span></div><div style="font-size:1.3em;animation:pulse 2s infinite;margin:20px 0">اضغط في أي مكان للبدء</div><div style="color:#aaa;font-size:.9em">🎮 الأسهم/WASD | 📱 السحب</div></div>
+</div>
+<div class="sg-over hide" id="sgOver">
+<div class="sg-cont"><div style="font-size:3em;color:#f44;animation:pulse 1s infinite">انتهت اللعبة!</div><div style="font-size:2em;margin:20px 0">النتيجة: <span id="sgFS">0</span></div><div class="hide" id="sgNR" style="color:#ffd700;font-size:1.3em">🎉 رقم قياسي جديد! 🎉</div><button class="sg-btn" onclick="window.startSnake()">🔄 العب مرة أخرى</button></div>
+</div>
+<div class="sg-board">
+<div class="sg-panel"><div>النقاط: <span style="color:#00f2fe" id="sgScore">0</span></div><div>🏆 <span style="color:#00f2fe" id="sgHS2">0</span></div></div>
+<canvas class="sg-canvas" id="sgCanvas"></canvas>
+<div style="text-align:center;color:#aaa;margin-top:15px;font-size:.9em">Developed by <span style="background:linear-gradient(45deg,#00f2fe,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:bold">Rahouma</span></div>
+</div>
+</div>`;
+}
+
+function initSnakeGame() {
+    const cv = document.getElementById('sgCanvas');
+    const ctx = cv.getContext('2d');
+    const gs = 20, ts = 20;
+    cv.width = cv.height = gs * ts;
+
+    let state = {
+        mode: 'splash',
+        snake: [{x:10,y:10}],
+        dir: 'RIGHT',
+        food: {x:15,y:15},
+        score: 0,
+        hs: localStorage.getItem('snakeHS') || 0,
+        loop: null,
+        parts: []
+    };
+
+    document.getElementById('sgHS').textContent = state.hs;
+    document.getElementById('sgHS2').textContent = state.hs;
+
+    const genFood = () => {
+        state.food = {x:Math.floor(Math.random()*gs),y:Math.floor(Math.random()*gs)};
+    };
+
+    const makeParts = (x,y) => {
+        for(let i=0;i<15;i++){
+            state.parts.push({
+                x:x*ts+ts/2,y:y*ts+ts/2,
+                vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,
+                life:30,c:`hsl(${Math.random()*360},100%,60%)`
+            });
+        }
+    };
+
+    const draw = () => {
+        ctx.fillStyle='#0a0a0a';
+        ctx.fillRect(0,0,cv.width,cv.height);
+        
+        ctx.strokeStyle='#1a1a1a';
+        ctx.lineWidth=.5;
+        for(let i=0;i<=gs;i++){
+            ctx.beginPath();ctx.moveTo(i*ts,0);ctx.lineTo(i*ts,cv.height);ctx.stroke();
+            ctx.beginPath();ctx.moveTo(0,i*ts);ctx.lineTo(cv.width,i*ts);ctx.stroke();
+        }
+
+        state.parts.forEach(p=>{
+            ctx.fillStyle=p.c;ctx.globalAlpha=p.life/30;
+            ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();
+        });
+        ctx.globalAlpha=1;
+
+        ctx.shadowBlur=20;ctx.shadowColor='#f0f';ctx.fillStyle='#f0f';
+        ctx.beginPath();ctx.arc(state.food.x*ts+ts/2,state.food.y*ts+ts/2,ts/2-2,0,Math.PI*2);ctx.fill();
+        ctx.shadowBlur=0;
+
+        state.snake.forEach((s,i)=>{
+            const h=(i*10)%360;
+            const g=ctx.createLinearGradient(s.x*ts,s.y*ts,s.x*ts+ts,s.y*ts+ts);
+            g.addColorStop(0,`hsl(${h},100%,60%)`);
+            g.addColorStop(1,`hsl(${(h+60)%360},100%,50%)`);
+            ctx.fillStyle=g;ctx.shadowBlur=i===0?15:5;ctx.shadowColor=`hsl(${h},100%,60%)`;
+            const p=i===0?2:3;
+            ctx.fillRect(s.x*ts+p,s.y*ts+p,ts-p*2,ts-p*2);
+        });
+        ctx.shadowBlur=0;
+    };
+
+    const update = () => {
+        const h={...state.snake[0]};
+        
+        switch(state.dir){
+            case'UP':h.y--;break;
+            case'DOWN':h.y++;break;
+            case'LEFT':h.x--;break;
+            case'RIGHT':h.x++;break;
+        }
+
+        if(h.x<0||h.x>=gs||h.y<0||h.y>=gs||state.snake.some(s=>s.x===h.x&&s.y===h.y)){
+            gameOver();return;
+        }
+
+        state.snake.unshift(h);
+
+        if(h.x===state.food.x&&h.y===state.food.y){
+            state.score+=10;
+            document.getElementById('sgScore').textContent=state.score;
+            genFood();makeParts(h.x,h.y);
+        }else{
+            state.snake.pop();
+        }
+
+        state.parts=state.parts.map(p=>({...p,x:p.x+p.vx,y:p.y+p.vy,life:p.life-1})).filter(p=>p.life>0);
+        draw();
+    };
+
+    const gameOver = () => {
+        state.mode='over';
+        clearInterval(state.loop);
+        document.getElementById('sgFS').textContent=state.score;
+        if(state.score>state.hs){
+            state.hs=state.score;
+            localStorage.setItem('snakeHS',state.hs);
+            document.getElementById('sgHS').textContent=state.hs;
+            document.getElementById('sgHS2').textContent=state.hs;
+            document.getElementById('sgNR').classList.remove('hide');
+        }else{
+            document.getElementById('sgNR').classList.add('hide');
+        }
+        document.getElementById('sgOver').classList.remove('hide');
+    };
+
+    window.startSnake = () => {
+        state.mode='playing';
+        document.getElementById('sgMenu').classList.add('hide');
+        document.getElementById('sgOver').classList.add('hide');
+        state.snake=[{x:10,y:10}];state.dir='RIGHT';state.score=0;state.parts=[];
+        document.getElementById('sgScore').textContent=state.score;
+        genFood();
+        clearInterval(state.loop);
+        state.loop=setInterval(update,100);
+    };
+
+    let tx=0,ty=0;
+    const onClick = () => {if(state.mode==='menu')window.startSnake();};
+    const onKey = (e) => {
+        if(state.mode==='menu'){window.startSnake();return;}
+        if(state.mode!=='playing')return;
+        const km={'ArrowUp':'UP',w:'UP','ArrowDown':'DOWN',s:'DOWN','ArrowLeft':'LEFT',a:'LEFT','ArrowRight':'RIGHT',d:'RIGHT'};
+        const nd=km[e.key];
+        if(!nd)return;
+        const opp={UP:'DOWN',DOWN:'UP',LEFT:'RIGHT',RIGHT:'LEFT'};
+        if(opp[state.dir]!==nd)state.dir=nd;
+    };
+    const onTS = (e) => {
+        if(state.mode==='menu'){window.startSnake();return;}
+        tx=e.touches[0].clientX;ty=e.touches[0].clientY;
+    };
+    const onTE = (e) => {
+        if(state.mode!=='playing')return;
+        const dx=e.changedTouches[0].clientX-tx;
+  
